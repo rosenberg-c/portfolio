@@ -23,5 +23,6 @@ dist-ssr
 *.sw?
 
 # Generated files, for example mermaid output
+/src/assets/city/pixel-skyline.png
 *.generated*.*
 !.mermaid/mermaid.config.json
