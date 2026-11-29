@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { Link, NavLink } from "react-router";
 import { navigation, navigationMenuLabel } from "../../content/navigation";
 import { paths } from "../../../../routes";
 import { ThemeSelector } from "../../../theme/ThemeSelector";
 import styles from "./SiteHeader.module.css";
 
-export const SiteHeader = () => {
+export const SiteHeader = ({ headerRef }: { headerRef?: Ref<HTMLElement> }) => {
   const [isOpen, setIsOpen] = useState(false);
   const focusedTheme = useRef<"mobile" | "desktop" | null>(null);
   const mobileTheme = useRef<HTMLSpanElement>(null);
@@ -51,7 +51,7 @@ export const SiteHeader = () => {
   };
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={`${styles.inner} container`}>
         <Link
           to={paths.home}

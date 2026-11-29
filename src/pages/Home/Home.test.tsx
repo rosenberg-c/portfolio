@@ -1,9 +1,103 @@
 import { act } from "react";
-import { expect, it } from "vite-plus/test";
+import { afterEach, expect, it, vi } from "vite-plus/test";
 import { renderApp } from "../../test/setup";
 import { aboutContent } from "../About/About.content";
 import { projectsContent } from "../Projects/Projects.content";
 import { homeContent } from "./Home.content";
+import { STORAGE_KEY } from "../../features/theme/theme-core";
+
+afterEach(() => vi.unstubAllGlobals());
+
+it("tracks the actual header height as the menu expands and contracts", () => {
+  let notifyResize: (() => void) | undefined;
+  const disconnect = vi.fn();
+  let height = 80;
+  let width = 940;
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+    function (this: HTMLElement) {
+      return {
+        height: this.tagName === "HEADER" ? height : 0,
+        width,
+      } as DOMRect;
+    },
+  );
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        notifyResize = callback;
+      }
+      observe = vi.fn();
+      disconnect = disconnect;
+    },
+  );
+
+  try {
+    const host = renderApp();
+    const shell = host.querySelector<HTMLElement>(".site-shell")!;
+    expect(shell.style.getPropertyValue("--site-header-height")).toBe("80px");
+    expect(shell.style.getPropertyValue("--skyline-width")).toBe("940px");
+    width = 925;
+    act(() => notifyResize?.());
+    expect(shell.style.getPropertyValue("--skyline-width")).toBe("925px");
+    height = 260;
+    act(() => notifyResize?.());
+    expect(shell.style.getPropertyValue("--site-header-height")).toBe("260px");
+    height = 80;
+    act(() => notifyResize?.());
+    expect(shell.style.getPropertyValue("--site-header-height")).toBe("80px");
+    expect(host.querySelectorAll(".site-skyline, .site-tail")).toHaveLength(2);
+  } finally {
+    vi.restoreAllMocks();
+  }
+});
+
+it("keeps the decorative site background as theme changes", () => {
+  localStorage.setItem(STORAGE_KEY, "light");
+  const host = renderApp();
+  const skyline = host.querySelector<HTMLElement>(".site-skyline");
+  expect(skyline?.getAttribute("aria-hidden")).toBe("true");
+  const artwork = skyline?.querySelector("svg");
+  const clouds = artwork?.querySelector("#g90");
+  const track = skyline?.querySelector(".site-skyline__cloud-track");
+  expect(track?.firstElementChild).toBe(clouds);
+  expect(
+    [...(track?.querySelectorAll("use") ?? [])].map((copy) => [
+      copy.getAttribute("href"),
+      copy.getAttribute("x"),
+    ]),
+  ).toEqual([
+    ["#g90", "-960"],
+    ["#g90", "960"],
+  ]);
+  expect(artwork?.querySelector("#city-background-day")).not.toBeNull();
+  const tail = host.querySelector<HTMLElement>(".site-tail");
+  expect(tail?.getAttribute("aria-hidden")).toBe("true");
+  expect(document.documentElement.dataset.theme).toBe("light");
+
+  const select = host.querySelector<HTMLSelectElement>("#theme-preference")!;
+  act(() => {
+    select.value = "dark";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(document.documentElement.dataset.theme).toBe("dark");
+  expect(host.querySelector(".site-skyline")).toBe(skyline);
+  const nightArtwork = skyline?.querySelector("svg");
+  const nightTrack = skyline?.querySelector(".site-skyline__cloud-track");
+  expect(nightTrack?.firstElementChild?.id).toBe("g89");
+  expect(
+    [...(nightTrack?.querySelectorAll("use") ?? [])].map((copy) => [
+      copy.getAttribute("href"),
+      copy.getAttribute("x"),
+    ]),
+  ).toEqual([
+    ["#g89", "-960"],
+    ["#g89", "960"],
+  ]);
+  expect(nightArtwork?.querySelector("#city-background")).not.toBeNull();
+  expect(nightArtwork?.querySelector("#g90")).toBeNull();
+  expect(host.querySelector(".site-tail")).toBe(tail);
+});
 
 it("renders a shared accessible header and routes hero actions", () => {
   const host = renderApp();

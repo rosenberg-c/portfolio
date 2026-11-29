@@ -13,9 +13,89 @@
 }
 
 .site-shell {
-  min-height: 100vh;
+  --skyline-height: calc(var(--skyline-width, 100vw) * 530 / 960);
+  --skyline-opacity: 0.5;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: var(--site-header-height, var(--header-height));
   display: flex;
   flex-direction: column;
+  isolation: isolate;
+}
+
+.site-scroll-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.site-skyline {
+  position: fixed;
+  inset: var(--site-header-height, var(--header-height)) 0 auto;
+  z-index: -1;
+  width: var(--skyline-width, 100vw);
+  height: var(--skyline-height);
+  opacity: var(--skyline-opacity);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.site-skyline > svg {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+
+.site-skyline__cloud-track {
+  transform-box: view-box;
+  animation: skyline-cloud-drift 60s linear infinite;
+}
+
+@keyframes skyline-cloud-drift {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-skyline__cloud-track {
+    animation: none;
+  }
+}
+
+/* Each sprite has 120 clipped strips. Round one strip to whole CSS pixels
+   before multiplying so its repeat boundary stays on the same pixel grid. */
+.site-tail {
+  position: fixed;
+  top: calc(
+    var(--site-header-height, var(--header-height)) + var(--skyline-height)
+  );
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--skyline-width, 100vw);
+  opacity: var(--skyline-opacity);
+  pointer-events: none;
+  background-image: url("../assets/city/pixel-skyline-day-tail-sprite.svg");
+  background-position: top center;
+  background-repeat: repeat-y;
+  /* Round tile height up to whole pixels to avoid resampling a repeat edge. */
+  background-size: 100%
+    calc(120 * round(up, calc(var(--skyline-width, 100vw) * 50 / 960), 1px));
+}
+
+[data-theme="dark"] .site-tail {
+  background-image: url("../assets/city/pixel-skyline-night-tail-sprite.svg");
+}
+
+[data-theme="light"] .site-shell {
+  --skyline-opacity: 0.6;
 }
 
 .site-main {
