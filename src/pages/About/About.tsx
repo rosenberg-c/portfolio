@@ -3,7 +3,10 @@ import styles from "./About.module.css";
 
 export const About = () => {
   return (
-    <article className={styles.page} aria-labelledby="about-title">
+    <article
+      className={`${styles.page} page-panel`}
+      aria-labelledby="about-title"
+    >
       <h1 id="about-title" className={styles.title}>
         {aboutContent.title}
       </h1>

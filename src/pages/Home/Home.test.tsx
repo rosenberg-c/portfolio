@@ -142,7 +142,10 @@ it("shows the About preview below the hero and links to the About page", () => {
   const host = renderApp();
 
   const main = host.querySelector("main#main-content");
-  const sections = main?.querySelectorAll("section");
+  const panel = main?.querySelector(".container > div");
+  expect(panel?.tagName).toBe("DIV");
+  expect(panel?.children).toHaveLength(3);
+  const sections = panel?.querySelectorAll(":scope > section");
   expect(sections).toHaveLength(3);
   expect(sections?.[0]?.querySelector("h1")?.textContent).toBe(
     homeContent.hero.title,

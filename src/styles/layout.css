@@ -102,3 +102,12 @@
   flex: 1;
   padding-block: var(--space-8);
 }
+
+.page-panel {
+  display: grid;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg));
+  background: rgb(
+    from color-mix(in srgb, var(--color-accent) 9%, var(--color-bg)) r g b / 0.9
+  );
+}

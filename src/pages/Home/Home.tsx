@@ -8,7 +8,7 @@ import styles from "./Home.module.css";
 
 export const Home = () => {
   return (
-    <>
+    <div className={`${styles.page} page-panel`}>
       <section className={styles.hero} aria-labelledby="home-hero-title">
         <h1 id="home-hero-title" className={styles.title}>
           {homeContent.hero.title}
@@ -69,6 +69,6 @@ export const Home = () => {
           ))}
         </ul>
       </section>
-    </>
+    </div>
   );
 };

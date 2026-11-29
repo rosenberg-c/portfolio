@@ -5,7 +5,10 @@ import styles from "./Contact.module.css";
 
 export const Contact = () => {
   return (
-    <section className={styles.page} aria-labelledby="contact-title">
+    <section
+      className={`${styles.page} page-panel`}
+      aria-labelledby="contact-title"
+    >
       <div className={styles.intro}>
         <h1 id="contact-title">{contactContent.title}</h1>
         <p className={styles.invitation}>{contactContent.invitation}</p>

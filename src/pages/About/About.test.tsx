@@ -6,6 +6,9 @@ it("renders a concise bio, skills, and education on the existing route", () => {
   const host = renderApp("/about");
 
   const main = host.querySelector("main#main-content");
+  const panel = main?.querySelector(".container > article");
+  expect(panel?.tagName).toBe("ARTICLE");
+  expect(panel?.children).toHaveLength(3);
   expect(main?.querySelector("h1")?.textContent).toBe(aboutContent.title);
   expect(main?.querySelectorAll("section h2")).toHaveLength(3);
   expect(main?.textContent).toContain(aboutContent.bio);

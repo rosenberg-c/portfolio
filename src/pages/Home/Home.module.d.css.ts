@@ -6,6 +6,7 @@ declare const styles: {
   readonly "actions": string;
   readonly "description": string;
   readonly "hero": string;
+  readonly "page": string;
   readonly "primary": string;
   readonly "projects": string;
   readonly "projectsHeading": string;

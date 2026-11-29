@@ -4,7 +4,10 @@ import styles from "./Projects.module.css";
 
 export const Projects = () => {
   return (
-    <section className={styles.page} aria-labelledby="projects-title">
+    <section
+      className={`${styles.page} page-panel`}
+      aria-labelledby="projects-title"
+    >
       <header className={styles.heading}>
         <h1 id="projects-title">{projectsContent.title}</h1>
         <p>{projectsContent.introduction}</p>
