@@ -7,4 +7,5 @@ export const navigation = [
   { to: paths.about, label: "About" },
   { to: paths.projects, label: "Projects" },
   { to: paths.contact, label: "Contact" },
+  { to: paths.zen, label: "Zen" },
 ] as const;

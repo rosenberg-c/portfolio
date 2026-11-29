@@ -104,7 +104,7 @@ it("renders a shared accessible header and routes hero actions", () => {
 
   const nav = host.querySelector('nav[aria-label="Primary navigation"]');
   const main = host.querySelector("main#main-content");
-  expect(nav?.querySelectorAll("a")).toHaveLength(4);
+  expect(nav?.querySelectorAll("a")).toHaveLength(5);
   expect(host.querySelector('a[href="#main-content"]')?.textContent).toBe(
     "Skip to main content",
   );

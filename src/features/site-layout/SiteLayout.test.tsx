@@ -70,6 +70,13 @@ it("keeps the header outside the page scroll pane and resets scroll on navigatio
   expect(main.querySelector("h1")?.textContent).toBe("Projects");
   expect(pane.scrollTop).toBe(0);
   expect(shell.querySelector(".site-scroll-pane")).toBe(pane);
+
+  pane.scrollTop = 120;
+  act(() => {
+    header.querySelector<HTMLAnchorElement>('a[href="/zen"]')!.click();
+  });
+  expect(pane.scrollTop).toBe(0);
+  expect(pane.contains(shell.querySelector("footer"))).toBe(false);
 });
 
 it("restores POP scroll positions across multiple history entries", () => {

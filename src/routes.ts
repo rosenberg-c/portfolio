@@ -3,4 +3,5 @@ export const paths = {
   about: "/about",
   projects: "/projects",
   contact: "/contact",
+  zen: "/zen",
 } as const;

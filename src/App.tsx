@@ -15,6 +15,7 @@ export const App = () => {
         <Route path={paths.about} element={<About />} />
         <Route path={paths.projects} element={<Projects />} />
         <Route path={paths.contact} element={<Contact />} />
+        <Route path={paths.zen} element={null} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

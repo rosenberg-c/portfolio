@@ -63,6 +63,7 @@ it("orders theme controls with the mobile and desktop navigation", () => {
     "/about",
     "/projects",
     "/contact",
+    "/zen",
     "SELECT",
   ]);
 });
@@ -166,6 +167,6 @@ it("closes on navigation links and the brand", () => {
 it("keeps the desktop links and theme selector available", () => {
   const host = renderApp();
   const nav = host.querySelector("nav")!;
-  expect(nav.querySelectorAll("a")).toHaveLength(4);
+  expect(nav.querySelectorAll("a")).toHaveLength(5);
   expect(host.querySelector("select#theme-preference")).not.toBeNull();
 });

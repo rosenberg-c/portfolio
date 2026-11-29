@@ -3,8 +3,10 @@ import {
   NavigationType,
   Outlet,
   useLocation,
+  useMatch,
   useNavigationType,
 } from "react-router";
+import { paths } from "../../routes";
 import { Skyline } from "./components/Skyline";
 import { SiteFooter } from "./components/SiteFooter/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader/SiteHeader";
@@ -12,6 +14,7 @@ import { SiteHeader } from "./components/SiteHeader/SiteHeader";
 export const SiteLayout = () => {
   const location = useLocation();
   const navigationType = useNavigationType();
+  const isZen = useMatch(paths.zen) !== null;
   const shellRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -79,12 +82,17 @@ export const SiteLayout = () => {
       </a>
       <SiteHeader headerRef={headerRef} />
       <div ref={scrollRef} className="site-scroll-pane">
-        <main id="main-content" className="site-main" tabIndex={-1}>
+        <main
+          id="main-content"
+          className="site-main"
+          tabIndex={-1}
+          aria-label={isZen ? "Zen" : undefined}
+        >
           <div className="container">
             <Outlet />
           </div>
         </main>
-        <SiteFooter />
+        {!isZen && <SiteFooter />}
       </div>
     </div>
   );
