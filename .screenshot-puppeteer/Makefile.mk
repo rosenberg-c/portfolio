@@ -4,12 +4,12 @@ OUTPUT ?= docs/screenshots/screenshot.png
 WIDTH ?= 940
 HEIGHT ?= 900
 
-.PHONY: build screenshot-puppeteer clean-puppeteer
+.PHONY: build-puppeteer screenshot-puppeteer clean-puppeteer
 
-build:
+build-puppeteer:
 	docker build -t $(IMAGE) -f .screenshot-puppeteer/Dockerfile .screenshot-puppeteer
 
-screenshot-puppeteer: build
+screenshot-puppeteer: build-puppeteer
 	docker run --rm --init \
 		--network host \
 		--user "$$(id -u):$$(id -g)" \

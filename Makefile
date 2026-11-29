@@ -26,9 +26,7 @@ build:
 ready-docs:
 	$(MAKE) mermaid-render
 	$(MAKE) typst-render
-	$(MAKE) screenshot-server-start
-	$(MAKE) screenshot-puppeteer
-	$(MAKE) screenshot-server-stop
+	SCREENSHOT_SERVER="$(SCREENSHOT_SERVER)" IMAGE="$(IMAGE)" URL="$(URL)" OUTPUT="$(OUTPUT)" WIDTH="$(WIDTH)" HEIGHT="$(HEIGHT)" VP="$(VP)" MAKE="$(MAKE)" "$(CURDIR)/scripts/screenshot-docs.sh"
 
 .PHONY: ready
 ready: ready-generate ready-check build ready-docs
