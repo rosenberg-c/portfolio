@@ -126,6 +126,7 @@
 }
 
 .link {
+  --nav-link-hover-bg: var(--color-surface);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   text-decoration: none;
@@ -136,9 +137,14 @@
     background-color 120ms ease;
 }
 
+[data-theme="light"] .link {
+  /* Dimmer day-skyline sky band; the shared surface reads too bright here. */
+  --nav-link-hover-bg: #c5e3e6;
+}
+
 .link:hover {
   color: var(--color-text);
-  background-color: var(--color-surface);
+  background-color: var(--nav-link-hover-bg);
 }
 
 .active {

@@ -2,8 +2,8 @@ import type { ResolvedTheme, ThemePreference } from "./useTheme";
 
 export const STORAGE_KEY = "portfolio-theme-preference";
 export const THEME_COLORS = {
-  dark: "#0b1220",
-  light: "#f8fafc",
+  dark: "#17243e",
+  light: "#f1eace",
 } as const;
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
