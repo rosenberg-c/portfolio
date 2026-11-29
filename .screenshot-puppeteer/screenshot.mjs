@@ -3,31 +3,13 @@ import { mkdir } from "node:fs/promises";
 import { dirname, extname, join, parse, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// The app scrolls inside a fixed-height pane. Flatten only the screenshot so
-// fullPage captures all content without changing the served app styles.
 export const CAPTURE_CSS = `
-html, body, #root {
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.site-shell {
-  height: auto !important;
-  min-height: 100vh !important;
-}
-
-.site-scroll-pane {
-  overflow: visible !important;
-}
-
-.site-skyline,
-.site-tail,
-header {
-  position: absolute !important;
-}
-
-.site-tail {
-  bottom: 0 !important;
+// Freeze transient visual state without changing the served app styles.
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
 }
 `;
 
@@ -41,16 +23,52 @@ async function resolveTarget(rawUrl) {
   return url.toString();
 }
 
-async function settle(page) {
+class ImageLoadError extends Error {
+  constructor(urls) {
+    super(
+      `Screenshot image(s) did not load:\n${urls.map((url) => `- ${url}`).join("\n")}`,
+    );
+    this.name = "ImageLoadError";
+    this.urls = urls;
+  }
+}
+
+export async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.allSettled([...document.images].map((img) => img.decode()));
-
-    // Let ResizeObserver and the reflow it triggers land before capture.
-    await new Promise((done) => {
-      requestAnimationFrame(() => requestAnimationFrame(done));
-    });
   });
+
+  const missing = await page.evaluate(async () => {
+    const timeoutMs = 10_000;
+    const intervalMs = 100;
+    const pendingImages = () =>
+      Array.from(document.images)
+        .map((img) => ({ img, src: img.currentSrc || img.src }))
+        .filter(
+          ({ img, src }) =>
+            src && !(img.complete && img.naturalWidth > 0),
+        );
+
+    const deadline = Date.now() + timeoutMs;
+    let pending = pendingImages();
+    while (pending.length > 0 && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, intervalMs));
+      pending = pendingImages();
+    }
+    return pending.map(({ src }) => src);
+  });
+
+  if (missing.length > 0) {
+    throw new ImageLoadError(missing);
+  }
+
+  // Let ResizeObserver and the reflow it triggers land before capture.
+  await page.evaluate(
+    () =>
+      new Promise((done) => {
+        requestAnimationFrame(() => requestAnimationFrame(done));
+      }),
+  );
 }
 
 async function captureTheme(page, target, path, theme) {
@@ -91,7 +109,6 @@ async function captureTheme(page, target, path, theme) {
     timeout: 30000,
   });
 
-  await settle(page);
   await page.addStyleTag({ content: CAPTURE_CSS });
   await page.evaluate(() => {
     const pane = document.querySelector(".site-scroll-pane");
@@ -106,6 +123,21 @@ async function captureTheme(page, target, path, theme) {
     path,
     fullPage: true,
   });
+}
+
+async function captureThemeWithRetry(page, target, path, theme) {
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      await captureTheme(page, target, path, theme);
+      return;
+    } catch (error) {
+      if (!(error instanceof ImageLoadError) || attempt === maxAttempts) {
+        throw error;
+      }
+      // Only image wait failures retry, from a fresh navigation.
+    }
+  }
 }
 
 async function main() {
@@ -153,7 +185,7 @@ async function main() {
         { name: "prefers-reduced-motion", value: "reduce" },
       ]);
 
-      await captureTheme(page, target, path, theme);
+      await captureThemeWithRetry(page, target, path, theme);
 
       console.log(`Screenshot saved: ${path}`);
     } finally {

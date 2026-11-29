@@ -2,7 +2,7 @@ IMAGE ?= local_screenshot-cli
 URL ?= http://host.docker.internal:5199
 OUTPUT ?= docs/screenshots/screenshot.png
 WIDTH ?= 940
-HEIGHT ?= 900
+HEIGHT ?= 2000
 
 .PHONY: build-puppeteer screenshot-puppeteer clean-puppeteer
 
