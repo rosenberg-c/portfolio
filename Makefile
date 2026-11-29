@@ -6,11 +6,20 @@ include .svgo/Makefile.mk
 include .typst/Makefile.mk
 
 VP ?= vp
+FAVICON_SOURCE ?= src/assets/bomb/atari_st_original_bomb.svg
+FAVICON ?= public/favicon.svg
+
+.PHONY: favicon
+favicon: $(FAVICON)
+
+$(FAVICON): $(FAVICON_SOURCE)
+	cp "$<" "$@"
 
 .PHONY: ready-generate
 ready-generate:
 	$(MAKE) inkscape-render
 	$(MAKE) svgo-render
+	$(MAKE) favicon
 	$(VP) run css:generate
 	$(VP) run css:check
 
