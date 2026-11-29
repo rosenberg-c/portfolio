@@ -21,7 +21,7 @@ ready-check:
 
 .PHONY: build
 build:
-	$(VP) build
+	$(VP) run build
 
 .PHONY: ready-docs
 ready-docs:
