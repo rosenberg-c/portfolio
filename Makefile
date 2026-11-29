@@ -9,6 +9,7 @@ VP ?= vp
 
 .PHONY: ready-generate
 ready-generate:
+	$(MAKE) inkscape-render
 	$(MAKE) svgo-render
 	$(VP) run css:generate
 	$(VP) run css:check
