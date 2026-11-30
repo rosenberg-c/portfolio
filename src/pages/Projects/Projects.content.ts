@@ -111,7 +111,16 @@ export const projectsContent = {
       appUrl: "https://webcv-umber.vercel.app/",
       projectUrl: "https://github.com/rosenberg-c/webcv",
       screenshotDarkUrl:
-        "https://raw.githubusercontent.com/rosenberg-c/webcv/refs/heads/master/docs/screenshots/screenshot-dark.png",
+      "https://raw.githubusercontent.com/rosenberg-c/webcv/refs/heads/master/docs/screenshots/screenshot-dark.png",
+    },
+    {
+      id: "date-time",
+      title: "Date Time",
+      description: "A date and time app with a calendar view.",
+      stack: ["Typescript", "React"],
+      appUrl: "https://date-time-mu.vercel.app/",
+      screenshotDarkUrl: "/screenshots/date-time/screenshot-dark.png",
+      screenshotLightUrl: "/screenshots/date-time/screenshot-light.png",
     },
   ] satisfies readonly Project[],
 } as const;

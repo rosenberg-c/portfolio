@@ -74,7 +74,9 @@ it("falls back to the dark project screenshot when the light one is missing", ()
 it("shows the WebCV dark screenshot in both themes without a light screenshot", () => {
   localStorage.setItem(STORAGE_KEY, "light");
   const host = renderApp("/projects");
-  const webcv = host.querySelector("main section > ul > li:last-child article");
+  const webcv = host.querySelector(
+    "main section > ul > li:nth-child(9) article",
+  );
   const screenshot =
     "https://raw.githubusercontent.com/rosenberg-c/webcv/refs/heads/master/docs/screenshots/screenshot-dark.png";
   expect(projectsContent.projects[8].screenshotDarkUrl).toBe(screenshot);
@@ -110,7 +112,7 @@ it("fits the MIDIVerse screenshot without changing other project images", () => 
 it("lists WebCV after existing projects with live and source links", () => {
   const host = renderApp("/projects");
   const cards = host.querySelectorAll("main section > ul > li article");
-  const webcv = cards[cards.length - 1];
+  const webcv = cards[8];
 
   expect(projectsContent.projects.map((project) => project.id)).toEqual([
     "project-01",
@@ -122,6 +124,7 @@ it("lists WebCV after existing projects with live and source links", () => {
     "muxler",
     "portfolio",
     "webcv",
+    "date-time",
   ]);
   expect(webcv?.querySelector("h2")?.textContent).toBe("WebCV");
   expect(
@@ -150,10 +153,16 @@ it("renders projects with links only for supplied destinations", () => {
     expect(card?.querySelector("h2")?.textContent).toBe(project.title);
     expect(card?.querySelector("p")?.textContent).toBe(project.description);
     const stack = card?.querySelector("ul");
-    expect(stack?.getAttribute("aria-label")).toBe(projectsContent.stackLabel);
-    expect(
-      Array.from(stack?.querySelectorAll("li") ?? [], (li) => li.textContent),
-    ).toEqual([...project.stack]);
+    if (project.stack.length > 0) {
+      expect(stack?.getAttribute("aria-label")).toBe(
+        projectsContent.stackLabel,
+      );
+      expect(
+        Array.from(stack?.querySelectorAll("li") ?? [], (li) => li.textContent),
+      ).toEqual([...project.stack]);
+    } else {
+      expect(stack).toBeNull();
+    }
     const image = card?.querySelector("article > div img");
     const screenshot = project.screenshotLightUrl ?? project.screenshotDarkUrl;
     if (screenshot) {
