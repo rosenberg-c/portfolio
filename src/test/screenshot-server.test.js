@@ -15,7 +15,7 @@ it("removes any named server before rebuilding and starting it", () => {
     commands.indexOf("docker run -d"),
   );
   expect(commands).toContain("-p 5199:80");
-  expect(commands).toContain("/dist:/usr/share/nginx/html:ro");
+  expect(commands).toContain("/dist/client:/usr/share/nginx/html:ro");
   expect(commands).toContain("http://localhost:5199/");
   expect(commands).toContain("--retry-all-errors");
 });

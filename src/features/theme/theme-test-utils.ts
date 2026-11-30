@@ -1,16 +1,13 @@
 import { expect } from "vite-plus/test";
 
-import indexHtml from "../../../index.html?raw";
 import { THEME_COLORS } from "./theme-core";
+import { themeInitializationScript } from "./theme-script";
 import type { ResolvedTheme } from "./useTheme";
 
-const inlineThemeScript =
-  new DOMParser()
-    .parseFromString(indexHtml, "text/html")
-    .querySelector("script:not([src])")?.textContent ?? "";
+const inlineThemeScript = themeInitializationScript;
 
 if (!inlineThemeScript) {
-  throw new Error("Inline theme script was not found in index.html");
+  throw new Error("Inline theme script was not found");
 }
 
 export function resetThemeDom(): void {

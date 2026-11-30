@@ -6,7 +6,7 @@ import {
   useMatch,
   useNavigationType,
 } from "react-router";
-import { paths } from "../../routes";
+import { paths } from "../../paths";
 import { Skyline } from "./components/Skyline";
 import { TailBackground } from "./components/Tail";
 import { SiteFooter } from "./components/SiteFooter/SiteFooter";
@@ -98,3 +98,5 @@ export const SiteLayout = () => {
     </div>
   );
 };
+
+export default SiteLayout;

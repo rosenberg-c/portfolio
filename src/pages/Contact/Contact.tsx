@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { paths } from "../../routes";
+import { paths } from "../../paths";
 import { contactContent } from "./Contact.content";
 import styles from "./Contact.module.css";
 
@@ -38,3 +38,5 @@ export const Contact = () => {
     </section>
   );
 };
+
+export default Contact;

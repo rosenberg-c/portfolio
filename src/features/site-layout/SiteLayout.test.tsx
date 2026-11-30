@@ -1,9 +1,9 @@
 import { act } from "react";
-import { MemoryRouter, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { expect, it } from "vite-plus/test";
-import { App } from "../../App";
 import { ThemeProvider } from "../theme/ThemeContext";
-import { mount, renderApp } from "../../test/setup";
+import { createAppStub, mount, renderApp } from "../../test/setup";
+import { SiteLayout } from "./SiteLayout";
 
 const HistoryControls = () => {
   const navigate = useNavigate();
@@ -26,13 +26,19 @@ const HistoryControls = () => {
   );
 };
 
+const HistoryLayout = () => (
+  <>
+    <HistoryControls />
+    <SiteLayout />
+  </>
+);
+
+const HistoryStub = createAppStub(HistoryLayout);
+
 const renderHistoryApp = (entries: string[], index = 0) =>
   mount(
     <ThemeProvider>
-      <MemoryRouter initialEntries={entries} initialIndex={index}>
-        <HistoryControls />
-        <App />
-      </MemoryRouter>
+      <HistoryStub initialEntries={entries} initialIndex={index} />
     </ThemeProvider>,
   );
 

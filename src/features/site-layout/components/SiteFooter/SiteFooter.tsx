@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { paths } from "../../../../routes";
+import { paths } from "../../../../paths";
 import { navigation } from "../../content/navigation";
 import { siteFooterContent } from "./SiteFooter.content";
 import styles from "./SiteFooter.module.css";

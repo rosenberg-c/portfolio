@@ -9,7 +9,7 @@ screenshot-server-start:
 	$(MAKE) build
 	docker run -d --name $(SCREENSHOT_SERVER) \
 		--label "dev.local.screenshot-server=$(CURDIR)" \
-		-p 5199:80 -v "$(CURDIR)/dist:/usr/share/nginx/html:ro" nginx:alpine
+		-p 5199:80 -v "$(CURDIR)/dist/client:/usr/share/nginx/html:ro" nginx:alpine
 	curl --fail --silent --show-error --retry 10 \
 		--retry-connrefused \
 		--retry-all-errors \

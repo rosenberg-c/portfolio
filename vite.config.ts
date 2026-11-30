@@ -1,4 +1,4 @@
-import react from "@vitejs/plugin-react";
+import { reactRouter } from "@react-router/dev/vite";
 import svgr from "vite-plugin-svgr";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
@@ -40,5 +40,10 @@ export default defineConfig({
       },
     ],
   },
-  plugins: lazyPlugins(() => [react(), svgr()]),
+  plugins: lazyPlugins(() => [
+    // Vitest renders route stubs directly and does not load the framework
+    // preamble the Vite plugin injects for browser builds.
+    ...(process.env.VITEST ? [] : [reactRouter()]),
+    svgr(),
+  ]),
 });

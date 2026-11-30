@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ProjectCard } from "../Projects/components/ProjectCard";
 import { aboutContent } from "../About/About.content";
 import { projectsContent } from "../Projects/Projects.content";
-import { paths } from "../../routes";
+import { paths } from "../../paths";
 import { homeContent } from "./Home.content";
 import styles from "./Home.module.css";
 
@@ -72,3 +72,5 @@ export const Home = () => {
     </div>
   );
 };
+
+export default Home;

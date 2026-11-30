@@ -1,7 +1,7 @@
 import BombArtwork from "../../assets/bomb/atari_st_original_bomb.svg?react";
 import { ButtonLink } from "../../components/ButtonLink/ButtonLink";
 import { notFoundCopy } from "./NotFound.content";
-import { paths } from "../../routes";
+import { paths } from "../../paths";
 import "./NotFound.css";
 
 export const NotFound = () => {
@@ -25,3 +25,5 @@ export const NotFound = () => {
     </section>
   );
 };
+
+export default NotFound;

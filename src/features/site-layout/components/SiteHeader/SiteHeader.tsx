@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type Ref } from "react";
 import { Link, NavLink } from "react-router";
 import { navigation, navigationMenuLabel } from "../../content/navigation";
-import { paths } from "../../../../routes";
+import { paths } from "../../../../paths";
 import { ThemeSelector } from "../../../theme/ThemeSelector";
 import styles from "./SiteHeader.module.css";
 

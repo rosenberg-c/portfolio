@@ -1,18 +1,16 @@
 import { act, StrictMode } from "react";
-import { MemoryRouter } from "react-router";
 import { expect, it } from "vite-plus/test";
-import { App } from "../../../App";
 import { ThemeProvider } from "../../theme/ThemeContext";
 import { STORAGE_KEY } from "../../theme/theme-core";
-import { mount } from "../../../test/setup";
+import { createAppStub, mount } from "../../../test/setup";
+
+const AppStub = createAppStub();
 
 const renderStrict = () =>
   mount(
     <StrictMode>
       <ThemeProvider>
-        <MemoryRouter>
-          <App />
-        </MemoryRouter>
+        <AppStub initialEntries={["/"]} />
       </ThemeProvider>
     </StrictMode>,
   );

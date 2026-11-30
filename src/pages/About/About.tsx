@@ -35,3 +35,5 @@ export const About = () => {
     </article>
   );
 };
+
+export default About;
