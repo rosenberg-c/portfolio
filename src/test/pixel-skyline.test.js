@@ -47,12 +47,24 @@ it("keeps 30 visible, editable masters on dedicated disjoint pages", () => {
     .getAttribute("viewBox")
     .split(/\s+/)
     .map(Number);
-  expect(pages).toHaveLength(32);
+  expect(pages).toHaveLength(34);
   expect(
     pages.slice(0, 2).map((page) => [page.id, page.getAttribute("x")]),
   ).toEqual([
     ["page-day", "0"],
     ["page-night", "1200"],
+  ]);
+  expect(
+    pages
+      .slice(-2)
+      .map((page) => [
+        page.id,
+        page.getAttribute("inkscape:label"),
+        page.getAttribute("x"),
+      ]),
+  ).toEqual([
+    ["page1", "day-tail", "0"],
+    ["page2", "night-tail", "1200"],
   ]);
   expect(source.getAttribute("viewBox")).toBe("0 0 960 530");
   for (const page of pages.slice(0, 2)) {
@@ -105,6 +117,27 @@ it("keeps 30 visible, editable masters on dedicated disjoint pages", () => {
       ).toBe(true);
     }
   }
+  const clones = [...source.children].filter(
+    (element) => element.tagName === "use",
+  );
+  expect(clones).toHaveLength(2);
+  expect(clones.map((clone) => clone.getAttribute("id"))).toEqual([
+    "use2",
+    "use3",
+  ]);
+  expect(
+    clones.map((clone) =>
+      clone.getAttributeNS("http://www.w3.org/1999/xlink", "href"),
+    ),
+  ).toEqual(["#day", "#night"]);
+  expect(clones.map((clone) => clone.getAttribute("transform"))).toEqual([
+    "translate(0,760.89832)",
+    "translate(0,760.89832)",
+  ]);
+  expect(clones.map((clone) => clone.getAttribute("inkscape:label"))).toEqual([
+    "day-clone",
+    "night-clone",
+  ]);
 });
 
 it("keeps the day and night clones colored independently at their original coordinates", () => {
@@ -185,7 +218,11 @@ it("exports standalone theme artwork without master-page bleed or broken referen
   for (const theme of themes) {
     const exported = readSvg(`src/assets/city/pixel-skyline-${theme}.svg`);
     expect(exported.getAttribute("viewBox")).toBe("0 0 960 530");
-    expect(exported.querySelectorAll("use")).toHaveLength(0);
+    expect(exported.querySelectorAll("use")).toHaveLength(1);
+    const clone = exported.querySelector("use");
+    expect(clone?.getAttributeNS("http://www.w3.org/1999/xlink", "href")).toBe(
+      theme === "day" ? "#night" : "#day",
+    );
     const other = exported.querySelector(
       `#${theme === "day" ? "night" : "day"}`,
     );
@@ -218,147 +255,121 @@ it("exports standalone theme artwork without master-page bleed or broken referen
   }
 });
 
-it("derives every repeatable tail from its own full-size skyline", () => {
-  const height = 50;
-  for (const theme of ["", "-day", "-night"]) {
-    const stem = `src/assets/city/pixel-skyline${theme}`;
-    const full = readSvg(`${stem}.svg`);
-    const [x, y, width, pageHeight] = full
-      .getAttribute("viewBox")
-      .split(/\s+/)
-      .map(Number);
-    expect(pageHeight).toBe(530);
-    expect(full.getAttribute("preserveAspectRatio")).toBeNull();
-    const cropped = readSvg(`${stem}-tail.svg`);
-    expect(cropped.getAttribute("height")).toBe(String(height));
-    expect(cropped.getAttribute("viewBox")).toBe(
-      `${x} ${y + pageHeight - height} ${width} ${height}`,
-    );
-    expect(cropped.getAttribute("preserveAspectRatio")).toBe("none");
-    expect(cropped.children.length).toBe(full.children.length);
-  }
-});
-
-it("offsets only light groups across 120 clipped strips and wraps both themes", () => {
-  let sharedShifts;
+it("derives stationary buildings and transparent lights from each exported skyline", () => {
   for (const theme of themes) {
-    const original = readSvg(`src/assets/city/pixel-skyline-${theme}-tail.svg`);
-    const sprite = readSvg(
-      `src/assets/city/pixel-skyline-${theme}-tail-sprite.svg`,
+    const suffix = theme === "day" ? "-day" : "";
+    const buildings = readSvg(
+      `src/assets/city/pixel-skyline-${theme}-tail-buildings.svg`,
     );
-    const [x, y, width, height] = original
-      .getAttribute("viewBox")
-      .split(/\s+/)
-      .map(Number);
-    expect(sprite.getAttribute("viewBox")).toBe(
-      `${x} ${y} ${width} ${height * 120}`,
+    const lights = readSvg(
+      `src/assets/city/pixel-skyline-${theme}-tail-lights.svg`,
     );
-    expect(sprite.getAttribute("preserveAspectRatio")).toBe("none");
-    const defs = sprite.querySelector("defs");
-    const ids = [...sprite.querySelectorAll("[id]")].map((node) => node.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(defs.querySelectorAll('[id^="lights-"]')).toHaveLength(3);
-    const strips = [...sprite.children].filter(
-      (node) => node.tagName === "svg",
-    );
-    expect(strips).toHaveLength(120);
-    const parts = [...defs.children].filter((node) =>
-      node.id.startsWith("tail-part-"),
-    );
-    const lightIds = parts
-      .filter((part) => part.querySelector('[id^="lights-"]'))
-      .map((part) => part.id);
-    const buildingIds = parts
-      .filter(
-        (part) => part.querySelector("path") && !lightIds.includes(part.id),
-      )
-      .map((part) => part.id);
-    expect(buildingIds.length).toBeGreaterThan(0);
-    expect(lightIds).toHaveLength(3);
-    const shifts = strips.map((strip) => {
-      const offsets = [
-        ...strip.querySelectorAll(`use[href="#${lightIds[0]}"]`),
-      ].map((use) => Number(use.getAttribute("transform").match(/-?\d+/)[0]));
-      expect(offsets).toHaveLength(offsets.at(-1) ? 2 : 1);
-      return offsets.at(-1);
-    });
-    expect(shifts[0]).toBe(0);
-    expect(shifts.at(-1)).toBe(width - 8);
-    expect(new Set(shifts)).toEqual(
-      new Set(Array.from({ length: 120 }, (_, i) => i * 8)),
-    );
-    expect(shifts.some((shift, row) => row > 0 && shift !== row * 8)).toBe(
-      true,
-    );
-    if (sharedShifts) {
-      expect(shifts).toEqual(sharedShifts);
+    for (const svg of [buildings, lights]) {
+      expect(svg.getAttribute("viewBox")).toBe("0 480 960 50");
+      expect(svg.getAttribute("width")).toBe("960");
+      expect(svg.getAttribute("height")).toBe("50");
+      expect(svg.getAttribute("preserveAspectRatio")).toBe("none");
     }
-    sharedShifts = shifts;
-    for (const [row, strip] of strips.entries()) {
-      expect(strip.getAttribute("viewBox")).toBe(
-        original.getAttribute("viewBox"),
-      );
-      expect(strip.getAttribute("y")).toBe(String(y + row * height));
-      expect(strip.getAttribute("overflow")).toBe("hidden");
-      const uses = [...strip.querySelectorAll("use")];
-      for (const id of buildingIds) {
-        expect(
-          uses
-            .filter((use) => use.getAttribute("href") === `#${id}`)
-            .map((use) => use.getAttribute("transform")),
-        ).toEqual(["translate(0)"]);
-      }
-      for (const id of lightIds) {
-        expect(
-          uses
-            .filter((use) => use.getAttribute("href") === `#${id}`)
-            .map((use) =>
-              Number(use.getAttribute("transform").match(/-?\d+/)[0]),
-            ),
-        ).toEqual(shifts[row] ? [shifts[row] - width, shifts[row]] : [0]);
-      }
-    }
-    expect(120 * 8).toBe(width);
+    expect(buildings.getAttribute("shape-rendering")).toBe("crispEdges");
+    expect(lights.getAttribute("shape-rendering")).toBe("crispEdges");
+    expect(
+      [...buildings.children]
+        .filter((element) => element.tagName === "g")
+        .map((element) => element.id),
+    ).toEqual([`city-midground${suffix}`, `city-foreground${suffix}`]);
+    expect(
+      [...lights.children]
+        .filter((element) => element.tagName === "g")
+        .map((element) => element.id),
+    ).toEqual([`lights-foreground${suffix}`]);
+    expect(buildings.querySelectorAll('[id^="lights-"]')).toHaveLength(0);
+    expect(buildings.querySelectorAll("path").length).toBeGreaterThan(0);
+    expect(lights.querySelectorAll("path").length).toBeGreaterThan(0);
   }
 });
 
-it("crops varying viewBox origins and page heights and rejects invalid sources", () => {
+it("validates sources and derives tail layers with tail-layers.py", () => {
   const dir = mkdtempSync(join(tmpdir(), "skyline-tail-"));
   const input = join(dir, "full.svg");
-  const output = join(dir, "tail.svg");
-  const crop = (height) =>
+  const buildingsOutput = join(dir, "buildings.svg");
+  const lightsOutput = join(dir, "lights.svg");
+  const run = (theme, height = "50") =>
     execFileSync("python3", [
-      ".inkscape/skyline-tail.py",
+      ".inkscape/tail-layers.py",
+      theme,
       input,
-      output,
-      String(height),
+      buildingsOutput,
+      lightsOutput,
+      height,
     ]);
   try {
+    const fullSvg = (viewBox) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" viewBox="${viewBox}"><g id="day" style="display:inline"><g id="city-midground-day" style="display:inline"><g id="lights-midground-day"><path d="M0 0"/></g><path d="M1 1"/></g><g id="city-foreground-day"><g id="lights-foreground-day"><path d="M2 2"/></g></g></g></svg>`;
     for (const [viewBox, expected] of [
       ["10 20 960 530", "10 500 960 50"],
       ["-5 -20 720 600", "-5 530 720 50"],
     ]) {
-      writeFileSync(
-        input,
-        `<svg xmlns="http://www.w3.org/2000/svg" height="600" viewBox="${viewBox}"><path d="M0 0"/></svg>`,
+      writeFileSync(input, fullSvg(viewBox));
+      run("day");
+      const croppedBuildings = readSvg(buildingsOutput);
+      const croppedLights = readSvg(lightsOutput);
+      expect(croppedBuildings.getAttribute("viewBox")).toBe(expected);
+      expect(croppedBuildings.getAttribute("height")).toBe("50");
+      expect(croppedBuildings.getAttribute("preserveAspectRatio")).toBe("none");
+      expect(croppedBuildings.querySelector("path")?.getAttribute("d")).toBe(
+        "M1 1",
       );
-      crop(50);
-      const cropped = readSvg(output);
-      expect(cropped.getAttribute("viewBox")).toBe(expected);
-      expect(cropped.getAttribute("height")).toBe("50");
-      expect(cropped.getAttribute("preserveAspectRatio")).toBe("none");
-      expect(cropped.querySelector("path").getAttribute("d")).toBe("M0 0");
+      expect(croppedLights.getAttribute("viewBox")).toBe(expected);
+      expect(croppedLights.querySelector("g")?.getAttribute("id")).toBe(
+        "lights-foreground-day",
+      );
     }
+
     writeFileSync(
       input,
-      '<svg xmlns="http://www.w3.org/2000/svg" height="40" viewBox="0 0 960 40"/>',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 40"><g id="day"/></svg>',
     );
-    expect(() => crop(50)).toThrow(/exceeds source viewBox height/);
+    expect(() => run("day")).toThrow(/exceeds source viewBox height/);
+
     writeFileSync(
       input,
-      '<svg xmlns="http://www.w3.org/2000/svg" height="40"/>',
+      '<svg xmlns="http://www.w3.org/2000/svg"><g id="day"/></svg>',
     );
-    expect(() => crop(50)).toThrow(/root viewBox must contain/);
+    expect(() => run("day")).toThrow(/root viewBox must contain/);
+
+    writeFileSync(
+      input,
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530"><g id="day"/></svg>',
+    );
+    expect(() =>
+      execFileSync("python3", [
+        ".inkscape/tail-layers.py",
+        "night",
+        input,
+        buildingsOutput,
+        lightsOutput,
+        "50",
+      ]),
+    ).toThrow(/missing 'night' layer/);
+
+    writeFileSync(
+      input,
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530"><g id="day"/></svg>',
+    );
+    expect(() =>
+      execFileSync("python3", [
+        ".inkscape/tail-layers.py",
+        "sunset",
+        input,
+        buildingsOutput,
+        lightsOutput,
+        "50",
+      ]),
+    ).toThrow(/theme must be day or night/);
+
+    expect(() => execFileSync("python3", [".inkscape/tail-layers.py"])).toThrow(
+      /usage:/,
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

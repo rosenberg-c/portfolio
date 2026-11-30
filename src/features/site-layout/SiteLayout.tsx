@@ -8,6 +8,7 @@ import {
 } from "react-router";
 import { paths } from "../../routes";
 import { Skyline } from "./components/Skyline";
+import { TailBackground } from "./components/Tail";
 import { SiteFooter } from "./components/SiteFooter/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader/SiteHeader";
 
@@ -76,7 +77,7 @@ export const SiteLayout = () => {
   return (
     <div ref={shellRef} className="site-shell">
       <Skyline />
-      <div className="site-tail" aria-hidden="true" />
+      <TailBackground />
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>

@@ -69,9 +69,13 @@
   }
 }
 
-/* Each sprite has 120 clipped strips. Round one strip to whole CSS pixels
-   before multiplying so its repeat boundary stays on the same pixel grid. */
+/* Round each row up to whole CSS pixels so adjacent rows share a seam. */
 .site-tail {
+  --site-tail-row-height: round(
+    up,
+    calc(var(--skyline-width, 100vw) * 50 / 960),
+    1px
+  );
   position: fixed;
   top: calc(
     var(--site-header-height, var(--header-height)) + var(--skyline-height)
@@ -82,16 +86,13 @@
   width: var(--skyline-width, 100vw);
   opacity: var(--skyline-opacity);
   pointer-events: none;
-  background-image: url("../assets/city/pixel-skyline-day-tail-sprite.svg");
-  background-position: top center;
-  background-repeat: repeat-y;
-  /* Round tile height up to whole pixels to avoid resampling a repeat edge. */
-  background-size: 100%
-    calc(120 * round(up, calc(var(--skyline-width, 100vw) * 50 / 960), 1px));
+  overflow: hidden;
 }
 
-[data-theme="dark"] .site-tail {
-  background-image: url("../assets/city/pixel-skyline-night-tail-sprite.svg");
+.site-tail__row {
+  display: block;
+  width: 100%;
+  height: var(--site-tail-row-height);
 }
 
 [data-theme="light"] .site-shell {

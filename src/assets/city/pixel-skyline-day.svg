@@ -8,6 +8,7 @@
    aria-label="Two-page pixel-art city skyline: day and night"
    version="1.1"
    id="svg32"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
@@ -272,4 +273,10 @@
      id="night"
      style="display:inline"
      transform="translate(1200)" />
+  <use
+     x="0"
+     y="0"
+     xlink:href="#night"
+     id="use3"
+     transform="translate(0,760.89832)" />
 </svg>

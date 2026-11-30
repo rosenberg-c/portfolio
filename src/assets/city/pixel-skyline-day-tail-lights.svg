@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 480 960 50" width="960" height="50" shape-rendering="crispEdges" preserveAspectRatio="none">
+  <g id="lights-foreground-day" style="display:inline">
+    <g id="use56" style="fill:#4c7188">
+      <path d="m 14,413 h 8 v 10 h -8 z m 43,18 h 7 v 9 h -7 z m 27,23 h 8 v 11 h -8 z m 58,-75 h 8 v 10 h -8 z m 49,38 h 7 v 11 h -7 z m 63,-11 h 8 v 11 h -8 z m 51,30 h 7 v 9 h -7 z m 77,-55 h 8 v 11 h -8 z m 50,36 h 7 v 9 h -7 z m 103,18 h 8 v 10 h -8 z m 74,-70 h 8 v 11 h -8 z m 34,55 h 8 v 9 h -8 z m 87,-8 h 7 v 11 h -7 z m 61,38 h 8 v 10 h -8 z m 62,-59 h 8 v 9 h -8 z m 77,44 h 8 v 10 h -8 z m -759,26 h 8 v 10 h -8 z m 43,18 h 7 v 9 h -7 z m 27,23 h 8 v 11 h -8 z m 107,-37 h 7 v 11 h -7 z m 63,-11 h 8 v 11 h -8 z m 51,30 h 7 v 9 h -7 z m 127,-19 h 7 v 9 h -7 z m 103,18 h 8 v 10 h -8 z m 108,-15 h 8 v 9 h -8 z m 87,-8 h 7 v 11 h -7 z m 61,38 h 8 v 10 h -8 z m 139,-15 h 8 v 10 h -8 z" id="path54" />
+    </g>
+    <g id="use57" style="fill:#a9c1bf">
+      <path d="m 40,410 h 7 v 9 h -7 z m 39,40 h 7 v 10 h -7 z m 88,-46 h 8 v 11 h -8 z m 117,34 h 7 v 10 h -7 z m 120,-57 h 7 v 9 h -7 z m 148,50 h 7 v 10 h -7 z m 77,-54 h 7 v 10 h -7 z m 39,64 h 7 v 9 h -7 z m 133,-49 h 7 v 9 h -7 z m 123,45 h 7 v 10 h -7 z M 35,507 h 7 v 10 h -7 z m 205,-12 h 7 v 10 h -7 z m 268,-7 h 7 v 10 h -7 z m 116,10 h 7 v 9 h -7 z m 256,-4 h 7 v 10 h -7 z" id="path55" />
+    </g>
+    <g id="use58" style="fill:#c6d5c8">
+      <path d="m 176,365 h 7 v 9 h -7 z m 264,47 h 7 v 9 h -7 z m 161,-60 h 7 v 9 h -7 z m 215,57 h 7 v 9 h -7 z" id="path56" />
+    </g>
+    <g id="use59" style="fill:#b7cfd0">
+      <path d="m 384,388 h 8 v 9 h -8 z m 24,20 h 7 v 9 h -7 z m 248,-47 h 8 v 9 h -8 z m 128,61 h 8 v 7 h -8 z" id="path57" />
+    </g>
+  </g>
+</svg>

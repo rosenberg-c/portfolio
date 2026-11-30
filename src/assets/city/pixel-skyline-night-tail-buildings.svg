@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 480 960 50" width="960" height="50" shape-rendering="crispEdges" preserveAspectRatio="none">
+  <g id="city-midground" style="display:inline">
+    <g id="use77" style="fill:#343b5b">
+      <path d="m 0,405 v -66 h 40 v -12 h 36 v -20 h 20 v 20 h 40 v 78 h 24 V 293 h 24 v -12 h 20 v -16 h 32 v 16 h 20 v 12 h 24 v 112 h 24 v -64 h 40 v -28 h 24 v 28 h 28 v 64 h 28 v -92 h 28 v -16 h 16 v -16 h 32 v 16 h 16 v 16 h 28 v 92 h 24 v -54 h 44 v -20 h 36 v 20 h 36 v 54 h 24 v -98 h 32 v -14 h 24 v 14 h 32 v 98 h 28 v -74 h 28 v -28 h 28 v 28 h 32 v 74 h 24 v -50 h 44 v -20 h 24 v 20 h 44 v 50 h 36 V 530 H 0 Z" id="path60" />
+    </g>
+    <g id="use81" style="fill:#242e4d">
+      <path d="m 456,281 h 8 v -24 h 8 v 24 h 8 v 10 h -24 z m 248,14 h 8 v -28 h 6 v 28 h 8 v 10 H 704 Z M 209,265 h 7 v -30 h 6 v 30 h 7 v 8 h -20 z" id="path48" />
+    </g>
+    <g id="use82" style="fill:#f4b978">
+      <path d="m 217,229 h 5 v 5 h -5 z m 492,32 h 6 v 5 h -6 z M 462,251 h 5 v 5 h -5 z" id="path49" />
+    </g>
+    <g id="use83" style="fill:#26314f">
+      <path d="m 306,317 h 64 v 7 h -64 z m 8,-17 h 48 v 12 h -48 z m 8,24 h 5 v 19 h -5 z m 32,0 h 5 v 19 h -5 z" id="path50" />
+    </g>
+    <g id="use84" style="fill:#f0ac77">
+      <path d="m 320,304 h 36 v 4 h -36 z" id="path51" />
+    </g>
+  </g>
+  <g id="city-foreground" style="display:inline">
+    <g id="use85" style="fill:#182840">
+      <path d="M 0,530 V 392 h 28 v -12 h 20 v 12 h 52 v 138 h 20 V 354 h 20 v -14 h 16 v -14 h 20 v 14 h 16 v 14 h 20 v 176 h 24 V 386 h 24 v -20 h 24 v -18 h 32 v 18 h 16 v 20 h 24 v 144 h 24 V 366 h 20 v -14 h 16 v -20 h 24 v 20 h 16 v 14 h 20 v 164 h 24 V 408 h 28 v -16 h 56 v 16 h 28 v 122 h 24 V 342 h 20 v -18 h 20 v -18 h 24 v 18 h 20 v 18 h 20 v 188 h 20 V 392 h 20 v -24 h 24 v 24 h 20 v 138 h 24 V 370 h 20 v -18 h 48 v 18 h 20 v 160 h 20 V 418 h 24 v -12 h 44 v 12 h 24 v 112 z" id="path61" />
+    </g>
+  </g>
+</svg>

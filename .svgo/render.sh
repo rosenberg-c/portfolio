@@ -24,6 +24,7 @@ fi
 docker build -t "$IMAGE" .svgo
 mkdir -p src/assets
 while IFS= read -r -d '' file; do
+  [ "$file" != "assets/city/pixel-skyline.svg" ] || continue
   out="src/assets/${file#assets/}"
   mkdir -p "$(dirname "$out")"
   [ "$(cd "$(dirname "$out")" && pwd -P)" = "$ROOT/$(dirname "$out")" ] && [ ! -L "$out" ] || {
@@ -31,7 +32,6 @@ while IFS= read -r -d '' file; do
   }
   echo "svgo-render: $file -> $out"
   config=".svgo/svgo.config.mjs"
-  [ "$file" != "assets/city/pixel-skyline.svg" ] || config=".svgo/skyline.config.mjs"
   docker run --rm -u "$(id -u):$(id -g)" \
     -v "$ROOT/assets:/data/assets:ro" \
     -v "$ROOT/src/assets:/data/src/assets" \
@@ -42,24 +42,19 @@ done < "$list"
 # Skyline-specific post-processing only runs when the skyline SVG exists,
 # preserving standalone svgo-render behavior without skyline.
 if [ -f assets/city/pixel-skyline.svg ]; then
-  # Single cropped tail: copy the optimized skyline and crop its viewBox only.
-  out="src/assets/city/pixel-skyline-tail.svg"
-  [ ! -L "$out" ] || { echo "svgo-render: refusing symlinked output: $out" >&2; exit 1; }
-  python3 .inkscape/skyline-tail.py src/assets/city/pixel-skyline.svg "$out" "$SKYLINE_TAIL_HEIGHT"
-
-  # Crop the same bottom slice from each required Inkscape-exported day/night skyline.
+  # Derive the four runtime tail layers directly from the full day/night exports.
   for variant in day night; do
     src="src/assets/city/pixel-skyline-${variant}.svg"
-    out="src/assets/city/pixel-skyline-${variant}-tail.svg"
     [ -f "$src" ] || {
       echo "svgo-render: missing expected skyline export: $src" >&2
       echo 'svgo-render: run inkscape-render before svgo-render' >&2
       exit 1
     }
-    [ ! -L "$out" ] || { echo "svgo-render: refusing symlinked output: $out" >&2; exit 1; }
-    python3 .inkscape/skyline-tail.py "$src" "$out" "$SKYLINE_TAIL_HEIGHT"
-    sprite="src/assets/city/pixel-skyline-${variant}-tail-sprite.svg"
-    [ ! -L "$sprite" ] || { echo "svgo-render: refusing symlinked output: $sprite" >&2; exit 1; }
-    python3 .inkscape/skyline-tail.py "$out" "$sprite" --sprite
+
+    buildings_out="src/assets/city/pixel-skyline-${variant}-tail-buildings.svg"
+    lights_out="src/assets/city/pixel-skyline-${variant}-tail-lights.svg"
+    [ ! -L "$buildings_out" ] || { echo "svgo-render: refusing symlinked output: $buildings_out" >&2; exit 1; }
+    [ ! -L "$lights_out" ] || { echo "svgo-render: refusing symlinked output: $lights_out" >&2; exit 1; }
+    python3 .inkscape/tail-layers.py "$variant" "$src" "$buildings_out" "$lights_out" "$SKYLINE_TAIL_HEIGHT"
   done
 fi

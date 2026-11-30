@@ -28,11 +28,14 @@ it("keeps the content pane as the only scrolling box", () => {
   expect(openNav).toMatch(/overflow-y: auto/);
 });
 
-it("sizes the skyline tail sprite backgrounds from generated assets", () => {
-  expect(layoutCss).toContain(
-    "calc(120 * round(up, calc(var(--skyline-width, 100vw) * 50 / 960), 1px))",
+it("sizes each rendered skyline tail row from the responsive width", () => {
+  const tailCss = ruleBody(layoutCss, ".site-tail {");
+  expect(tailCss).toMatch(
+    /--site-tail-row-height:\s*round\(\s*up,\s*calc\(var\(--skyline-width, 100vw\) \* 50 \/ 960\),\s*1px\s*\)/,
   );
-  for (const theme of ["day", "night"]) {
-    expect(layoutCss).toContain(`pixel-skyline-${theme}-tail-sprite.svg`);
-  }
+  expect(tailCss).toContain("overflow: hidden");
+  expect(ruleBody(layoutCss, ".site-tail__row {")).toContain(
+    "height: var(--site-tail-row-height)",
+  );
+  expect(layoutCss).not.toContain("tail-sprite.svg");
 });

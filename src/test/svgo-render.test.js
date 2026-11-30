@@ -44,7 +44,7 @@ const makeFixture = ({ skyline = false, exports = [] } = {}) => {
   copyFileSync(join(ROOT, ".svgo/render.sh"), join(dir, ".svgo/render.sh"));
   writeFileSync(join(dir, ".svgo/svgo.config.mjs"), "export default {};\n");
   writeFileSync(join(dir, ".svgo/skyline.config.mjs"), "export default {};\n");
-  writeFileSync(join(dir, ".inkscape/skyline-tail.py"), "");
+  writeFileSync(join(dir, ".inkscape/tail-layers.py"), "");
   writeFileSync(join(dir, "assets/other.svg"), svg);
   if (skyline) {
     writeFileSync(join(dir, "assets/city/pixel-skyline.svg"), svg);

@@ -12,6 +12,7 @@
    inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
@@ -25,15 +26,15 @@
      inkscape:pageopacity="0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#505050"
-     inkscape:zoom="0.37443943"
-     inkscape:cx="755.79647"
-     inkscape:cy="538.13777"
-     inkscape:window-width="1680"
-     inkscape:window-height="948"
+     inkscape:zoom="0.50358485"
+     inkscape:cx="1119.9702"
+     inkscape:cy="584.80711"
+     inkscape:window-width="1794"
+     inkscape:window-height="978"
      inkscape:window-x="0"
      inkscape:window-y="25"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="day"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg32"
      showgrid="true">
     <inkscape:page
        x="0"
@@ -337,6 +338,24 @@
        empspacing="5"
        enabled="true"
        visible="true" />
+    <inkscape:page
+       x="0"
+       y="1240.8983"
+       width="960"
+       height="50"
+       id="page1"
+       margin="0"
+       bleed="0"
+       inkscape:label="day-tail" />
+    <inkscape:page
+       x="1200"
+       y="1240.8983"
+       width="960"
+       height="50"
+       id="page2"
+       margin="0"
+       bleed="0"
+       inkscape:label="night-tail" />
   </sodipodi:namedview>
   <g
      inkscape:groupmode="layer"
@@ -538,6 +557,13 @@
       </g>
     </g>
   </g>
+  <use
+     x="0"
+     y="0"
+     xlink:href="#day"
+     id="use2"
+     transform="translate(0,760.89832)"
+     inkscape:label="day-clone" />
   <g
      inkscape:groupmode="layer"
      id="night"
@@ -737,6 +763,13 @@
       </g>
     </g>
   </g>
+  <use
+     x="0"
+     y="0"
+     xlink:href="#night"
+     id="use3"
+     transform="translate(0,760.89832)"
+     inkscape:label="night-clone" />
   <g
      id="bg-shape-1"
      transform="translate(2400)"
